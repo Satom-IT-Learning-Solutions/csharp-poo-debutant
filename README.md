@@ -23,8 +23,131 @@ Un parcours guidé pour apprendre les bases de la programmation orientée objet 
 ## Avant de commencer
 
 1. Faites le [diagnostic de départ](docs/auto-diagnostic.md), sans chercher les réponses.
-2. Installez et vérifiez les outils avec [le guide d'installation](docs/00-installation.md).
-3. Suivez les exercices dans l'ordre et faites un commit local à chaque jalon. Le starter est volontairement incomplet, mais il doit compiler et démarrer.
+2. Suivez la section [Git et GitHub](docs/00-installation.md) pour installer les outils.
+3. Copiez le cours dans votre compte GitHub.
+
+<!-- satom-git:copie v1 -->
+### Copier le cours dans votre compte GitHub
+
+Ce dépôt est un **modèle** : vous travaillez dans **votre propre copie**, jamais dans le dépôt du cours.
+
+1. En haut de la page de ce dépôt, cliquez sur **Use this template**, puis **Create a new repository**.
+2. Remplissez le formulaire :
+   - **Owner :** votre compte ;
+   - **Repository name :** `csharp-poo-debutant` ;
+   - **Visibilité :** **Private**, sauf consigne contraire de votre enseignant.
+3. Cliquez sur **Create repository**. Vous arrivez sur votre copie : `https://github.com/<votre-identifiant>/csharp-poo-debutant`.
+4. Dans un terminal, placez-vous dans le dossier où vous rangez vos cours, puis récupérez votre copie :
+
+   ```bash
+   gh repo clone <votre-identifiant>/csharp-poo-debutant
+   cd csharp-poo-debutant
+   ```
+
+   **Toutes les commandes du cours se lancent depuis ce dossier** (la racine du dépôt).
+5. Vérifiez que votre dossier est bien relié à votre copie :
+
+   ```bash
+   git remote -v
+   ```
+
+   Les deux lignes affichées doivent contenir `github.com/<votre-identifiant>/csharp-poo-debutant`. Si elles contiennent `Satom-IT-Learning-Solutions`, vous avez récupéré le dépôt du cours au lieu de votre copie : supprimez ce dossier et recommencez à l'étape 1.
+6. *Si votre enseignant le demande*, donnez-lui accès à votre copie : **Settings** → **Collaborators** → **Add people**, puis saisissez son identifiant GitHub.
+
+4. Terminez l'installation propre à C# et lancez le starter de l'exercice 1.
+
+## Travailler avec Git et GitHub
+
+<!-- satom-git:travail v1 -->
+### Enregistrer son travail
+
+Un **commit** est une photo de votre code à un instant donné, accompagnée d'un message qui dit ce qui a changé. Un **push** envoie vos commits sur GitHub. Faites un commit dès qu'une étape fonctionne, et un push au moins à la fin de chaque séance.
+
+```bash
+git status
+git add .
+git commit -m "ex-01: <ce que vous avez fait>"
+git push origin main
+```
+
+| Commande | Ce qu'elle fait |
+|---|---|
+| `git status` | Liste les fichiers modifiés depuis le dernier commit. |
+| `git add .` | Ajoute toutes ces modifications au prochain commit. |
+| `git commit -m "…"` | Crée le commit avec votre message. |
+| `git push origin main` | Envoie vos commits sur votre copie GitHub. |
+
+- Dans le message, remplacez `01` par le numéro de l'exercice en cours et décrivez la modification en quelques mots, par exemple `ex-02: ajouter le constructeur`.
+- Avant `git add .`, lisez la liste affichée par `git status` : aucun mot de passe, fichier personnel ou dossier de compilation ne doit y apparaître.
+- Pour revoir vos derniers commits : `git log --oneline -5`.
+
+<!-- satom-git:jalon v1 -->
+### Poser un jalon
+
+Un **jalon** est une étiquette Git (un *tag*) nommée `ex-01`, `ex-02`… que vous posez sur votre dernier commit pour dire « j'ai terminé cet exercice ». Quand vous envoyez cette étiquette sur GitHub, les tests de l'exercice se lancent automatiquement.
+
+À la fin de chaque exercice, depuis la racine du dépôt (exemple pour l'exercice 01) :
+
+```bash
+git status
+git push origin main
+git tag ex-01
+git push origin ex-01
+```
+
+| Commande | Ce qu'elle fait |
+|---|---|
+| `git status` | Doit afficher `nothing to commit, working tree clean`. Sinon, faites d'abord un commit (voir « Enregistrer son travail »). |
+| `git push origin main` | Envoie votre code sur GitHub, s'il ne l'est pas déjà. |
+| `git tag ex-01` | Pose l'étiquette `ex-01` sur votre dernier commit. |
+| `git push origin ex-01` | Envoie l'étiquette sur GitHub : la vérification démarre. |
+
+Pour voir vos étiquettes et le commit sur lequel chacune est posée :
+
+```bash
+git tag
+git log --oneline --decorate -5
+```
+
+L'étiquette apparaît entre parenthèses à côté du commit, par exemple `(tag: ex-01)`.
+
+Vous pouvez reposer une étiquette autant de fois que nécessaire : seule la dernière vérification compte.
+
+<!-- satom-git:resultat v1 -->
+### Lire le résultat de la vérification
+
+1. Sur la page de votre copie GitHub, ouvrez l'onglet **Actions**.
+2. Repérez la ligne **Vérification ex-01** (avec le numéro de votre exercice). Un rond jaune signifie que la vérification est en cours : attendez quelques minutes.
+3. Lisez le résultat :
+   - ✅ **coche verte** : les tests de l'exercice passent. Vous pouvez passer à l'exercice suivant.
+   - ❌ **croix rouge** : au moins un test échoue. Cliquez sur la ligne, puis sur l'étape marquée en rouge, et cherchez les lignes qui commencent par `[TEST]`. Elles indiquent ce qui était attendu, ce qui a été observé et une piste à vérifier.
+4. Après une croix rouge : corrigez votre code, relancez les tests sur votre ordinateur avec la commande indiquée dans l'exercice, faites un commit, puis reposez l'étiquette.
+
+Un push sans étiquette lance seulement une vérification de compilation : une coche verte sur celle-ci ne signifie pas que l'exercice est réussi.
+
+<!-- satom-git:problemes v1 -->
+### Problèmes fréquents
+
+| Message ou situation | Que faire |
+|---|---|
+| `fatal: not a git repository` | Vous n'êtes pas dans le dossier du cours. Placez-vous dedans avec `cd`, puis recommencez. |
+| `Author identity unknown` ou `Please tell me who you are` | Faites l'étape « Vous présenter à Git » du guide d'installation. |
+| `Authentication failed`, `Permission denied`, ou le terminal demande un mot de passe | Lancez `gh auth login`, puis `gh auth setup-git`, et recommencez. |
+| `nothing to commit, working tree clean` au moment du commit | Il n'y a rien de nouveau à enregistrer. Vérifiez que vos fichiers sont bien sauvegardés dans l'éditeur. |
+| `src refspec main does not match any` | Aucun commit n'existe encore. Faites un commit, puis recommencez le push. |
+| `! [rejected] main -> main (fetch first)` | Votre copie GitHub contient un commit que vous n'avez pas. Lancez `git pull --no-rebase --no-edit origin main`, puis `git push origin main`. N'utilisez **jamais** `--force`. |
+| `CONFLICT` après `git pull` | Ouvrez chaque fichier indiqué, gardez la bonne version entre les marqueurs `<<<<<<<`, `=======` et `>>>>>>>`, supprimez les marqueurs, puis lancez `git add .`, `git commit -m "ex-01: résoudre le conflit"` et `git push origin main`. |
+| `tag 'ex-01' already exists`, étiquette posée sur le mauvais commit, ou exercice corrigé après une croix rouge | Reposez l'étiquette sur votre dernier commit avec les commandes ci-dessous. |
+| Aucune vérification n'apparaît dans l'onglet **Actions** | Vérifiez que l'étiquette a été envoyée (`git push origin ex-01`) et que vous regardez **votre copie**, pas le dépôt du cours. |
+
+**Reposer une étiquette** (exemple pour l'exercice 01) :
+
+```bash
+git tag -d ex-01
+git push origin --delete ex-01
+git tag ex-01
+git push origin ex-01
+```
 
 ## Parcours
 
@@ -37,6 +160,29 @@ Un parcours guidé pour apprendre les bases de la programmation orientée objet 
 | [05 — Héritage et abstraction](docs/05-heritage-abstraction.md) | Factoriser des types apparentés | `ex-05` | 1 h 30 |
 | [06 — Polymorphisme](docs/06-polymorphisme.md) | Faire varier les comportements sans conditions par type | `ex-06` | 1 h 30 |
 | [Projet final](docs/07-projet-final.md) | Réaliser et expliquer une version personnelle | `ex-07` | 2 h 30 |
+
+## Glossaire
+
+- **Classe** : description d'une famille d'objets, avec ses données et ses comportements. [Exercice 1](docs/01-classes-objets.md).
+- **Instance** : objet concret créé à partir d'une classe. [Exercice 1](docs/01-classes-objets.md).
+- **Constructeur** : méthode spéciale appelée par `new` pour initialiser un objet. [Exercice 2](docs/02-constructeurs-encapsulation.md).
+- **Encapsulation** : protection de l'état d'un objet derrière ses propriétés et ses opérations. [Exercice 2](docs/02-constructeurs-encapsulation.md).
+- **Invariant** : règle que l'état d'un objet doit toujours respecter. [Exercice 3](docs/03-methodes-regles-metier.md).
+- **Composition** : relation dans laquelle une classe possède ou contient d'autres objets. [Exercice 4](docs/04-composition-collections.md).
+- **Classe abstraite** : modèle commun qui ne peut pas être instancié directement. [Exercice 5](docs/05-heritage-abstraction.md).
+- **Héritage** : relation qui permet à une classe de reprendre les membres d'une classe de base. [Exercice 5](docs/05-heritage-abstraction.md).
+- **Polymorphisme** : appel d'une même opération qui peut produire un comportement propre à chaque objet. [Exercice 6](docs/06-polymorphisme.md).
+- **Interface** : contrat qui décrit une capacité sans imposer une hiérarchie de classes. [Exercice 6](docs/06-polymorphisme.md).
+
+## Lire un message d'erreur
+
+Dans un message C#, lisez d'abord le fichier, puis le numéro de ligne, puis la description de l'erreur. Corrigez la **première** erreur avant celles qui suivent. Exemple :
+
+```text
+Program.cs(8,12): error CS0103: The name 'titre' does not exist
+```
+
+Ici, `Program.cs` est le fichier, `8` est la ligne, `12` est la colonne et `CS0103` indique un nom inconnu.
 
 ## Règles de travail et usage transparent de l'IA
 

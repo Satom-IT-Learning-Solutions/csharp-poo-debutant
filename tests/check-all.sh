@@ -2,11 +2,10 @@
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-project="$root/starters/Bibliotheque/Bibliotheque.csproj"
-exercises=(01 02 03 04 05 06)
+dirs=(01-classes-objets 02-constructeurs-encapsulation 03-methodes-regles-metier 04-composition-collections 05-heritage-abstraction 06-polymorphisme)
 
-for exercise in "${exercises[@]}"; do
-  "$root/tests/check-ex-$exercise.sh"
+for dir in "${dirs[@]}"; do
+  dotnet build "$root/starters/$dir/Bibliotheque.csproj" --nologo --verbosity quiet
 done
 
-echo "[TEST] Jalons vérifiés : le starter compile et démarre pour chaque étape."
+echo "[TEST] Tous les starters compilent."

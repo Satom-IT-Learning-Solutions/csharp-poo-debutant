@@ -2,6 +2,48 @@
 
 Le cours cible le **SDK .NET 10** et des applications console. Le SDK comprend le compilateur C# et la commande `dotnet`. Vous n'avez pas besoin d'installer un serveur ou une base de données.
 
+<!-- satom-git:installation v1 -->
+## Git et GitHub
+
+**Git** enregistre l'historique de votre code sur votre ordinateur. **GitHub** conserve une copie de votre travail en ligne et vérifie automatiquement vos exercices.
+
+### 1. Créer un compte GitHub
+
+Si vous n'en avez pas encore, créez un compte sur [github.com/signup](https://github.com/signup). Notez votre identifiant.
+
+### 2. Installer Git et GitHub CLI
+
+- **Windows :** installez [Git for Windows](https://git-scm.com/download/win), puis [GitHub CLI](https://cli.github.com/).
+- **macOS :** installez [Homebrew](https://brew.sh/) si nécessaire, puis `brew install git gh`.
+- **Linux :** installez `git` avec votre gestionnaire de paquets, puis GitHub CLI avec [les instructions officielles](https://github.com/cli/cli/blob/trunk/docs/install_linux.md).
+
+Vérifiez :
+
+```bash
+git --version
+gh --version
+```
+
+### 3. Vous présenter à Git
+
+```bash
+git config --global user.name "Prénom Nom"
+git config --global user.email "votre-adresse@example.com"
+git config --global init.defaultBranch main
+```
+
+### 4. Connecter le terminal à GitHub
+
+```bash
+gh auth login
+```
+
+Choisissez `GitHub.com`, `HTTPS`, puis l'authentification via navigateur. Vérifiez :
+
+```bash
+gh auth status
+```
+
 ## 1. Installer le SDK
 
 - **Windows :** installez le SDK depuis [dotnet.microsoft.com/download/dotnet/10.0](https://dotnet.microsoft.com/download/dotnet/10.0), ou suivez [les instructions Windows](https://learn.microsoft.com/dotnet/core/install/windows).

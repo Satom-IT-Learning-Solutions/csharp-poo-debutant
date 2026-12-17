@@ -1,13 +1,35 @@
 # Exercice 2 - Construire un livre valide
 
-**Jalon :** `ex-02` | **Durée indicative :** 1 h
+**Jalon :** `ex-02` | **Durée indicative :** 1 h | **Guidage :** très guidé
 
 ## 1. Objectifs et prérequis
-- Initialiser un objet avec un constructeur et contrôler l'accès à ses propriétés.
-- Empêcher qu'un livre existe avec un titre vide ou un état incohérent.
-- **Rappel express :** comment crée-t-on une instance ? Quelle différence y a-t-il entre deux livres distincts ?
+- Initialiser un objet avec un constructeur.
+- Protéger les données avec des accesseurs privés.
+- Prérequis : exercice 1, propriété, classe et mot clé `new`.
+- **Rappel express :** que garantit `new Livre(...)` ? Deux objets identiques sont-ils identiques ?
 
-## 2. Prédire (Predict)
+## 2. La notion en bref
+Un **constructeur** garantit une initialisation minimale. **Encapsulation** signifie que l'objet décide si son état peut être modifié.
+
+```csharp
+class Compte
+{
+    public Compte(string nom)
+    {
+        if (string.IsNullOrWhiteSpace(nom))
+            throw new ArgumentException("Le nom est obligatoire.");
+        Nom = nom;
+    }
+
+    public string Nom { get; private set; }
+}
+```
+
+- **Vocabulaire :** un **invariant** est une règle que l'objet respecte en permanence.
+- **Pour aller plus loin :** [Constructeurs](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/constructors).
+- Les constructeurs à compléter sont dans `starters/02-constructeurs-encapsulation/Livre.cs`.
+
+## 3. Prédire (Predict)
 > Avant d'exécuter le code ci-dessous, notez ce que vous pensez qu'il va afficher ou produire, et pourquoi.
 
 ```csharp
@@ -17,32 +39,48 @@ livre.Titre = "";
 Console.WriteLine(livre.Titre);
 ```
 
-## 3. Exécuter et observer (Run)
-1. Ouvrez `starters/Bibliotheque/` et lancez `dotnet run`.
-2. Ajoutez progressivement le constructeur et les propriétés, puis comparez le comportement de la version modifiée à votre prédiction.
+## 4. Exécuter et observer (Run)
+1. Lancez `dotnet run --project starters/02-constructeurs-encapsulation/Bibliotheque.csproj`.
+2. Comparez le comportement actuel du starter avec votre prédiction.
 
-## 4. Investiguer (Investigate)
-- Que garantit un constructeur par rapport à une série d'affectations après `new` ?
-- Qui devrait avoir le droit de changer le titre une fois le livre créé ?
-- Comment signaleriez-vous clairement une donnée invalide à l'appelant ?
+## 5. Investiguer (Investigate)
+- Que se passe-t-il si `titre` ou `auteur` contient uniquement des espaces ?
+- Pourquoi une affectation extérieure peut-elle casser l'invariant ?
+- Quelle exception est adaptée pour signaler un argument invalide ?
 
-## 5. Modifier puis créer (Modify & Make)
-- **Modification guidée :** ajoutez un constructeur recevant titre et auteur; stockez-les dans des propriétés lisibles; refusez une valeur vide selon la stratégie choisie et documentez-la.
-- **Création autonome :** ajoutez une propriété modifiable uniquement par l'objet ou à la création, et démontrez qu'un autre code ne peut pas casser l'invariant.
-- 💡 *Pensez à faire un commit local à la fin de cette étape (`git commit -m "ex-02: constructeur et encapsulation"`).*
+## 6. Modifier puis créer (Modify & Make)
+- **Modification guidée :**
+  - `TODO 1` à `TODO 2` : utilisez `private set` pour `Titre` et `Auteur`.
+  - `TODO 3` : vérifiez les deux arguments avec `string.IsNullOrWhiteSpace(...)`.
+  - Lancez `ArgumentException` avec le nom du paramètre.
+- **Création autonome :** ajoutez une propriété `Editeur` initialisée au constructeur et protégée en écriture.
 
-## 6. Point de contrôle
-- **Critères de réussite observables :** un livre valide est initialisé en une étape; les données ne peuvent pas être corrompues librement; le cas du titre vide a un comportement explicite.
-- **Vérification automatique :** `./tests/check-ex-02.sh` (Windows : compilez et lancez le projet avec les commandes de [l'installation](00-installation.md)); le statut du contrôle de démarrage est visible dans l'onglet **Actions** après `git push`.
+<!-- satom-git:rappel v1 -->
+- 💡 **Enregistrez votre travail et posez le jalon :**
+
+  ```bash
+  git add .
+  git commit -m "ex-02: <ce que vous avez fait>"
+  git push origin main
+  git tag ex-02
+  git push origin ex-02
+  ```
+
+  Résultat dans l'onglet **Actions** de votre copie GitHub. En cas de message d'erreur, consultez « Problèmes fréquents » dans le [README](../README.md).
+
+## 7. Point de contrôle
+- **Critères de réussite observables :** un titre ou auteur vide produit une exception; les propriétés n'ont plus de setter public.
+- **Vérification automatique :** `dotnet test tests/02/Ex02.Tests.csproj`.
 - **Indices progressifs :**
-<details><summary>Indice 1</summary>Le constructeur porte le même nom que la classe.</details>
-<details><summary>Indice 2</summary>Une propriété avec un accesseur privé peut être lue de l'extérieur sans y être librement modifiée.</details>
+<details><summary>Indice 1</summary>Dans un setter privé, seul le code intérieur à la classe peut écrire.</details>
+<details><summary>Indice 2</summary>Une erreur peut contenir <code>ArgumentException</code>; vérifiez d'abord la ligne marquée par le message du compilateur.</details>
 
-## 7. Défi facultatif et questions de réflexion
-- **Défi (optionnel) :** définissez un format cohérent pour un identifiant unique.
-- **Questions de transfert :** préféreriez-vous refuser la création (exception) ou conserver un résultat d'erreur explicite ? Dans quel contexte votre choix est-il utile ?
+## 8. Défi facultatif et questions de réflexion
+*Cette section est facultative et n'est pas comptée dans la durée indicative.*
+- **Défi (optionnel) :** imposez un format pour la première lettre du titre.
+- **Questions de transfert :** une exception est-elle toujours préférable à une valeur d'erreur ? Selon quel contexte ?
 
-## 8. Billet de sortie (à compléter avant de passer à la suite)
+## 9. Billet de sortie
 - **Ce que j'ai retenu :** ...
 - **Blocage rencontré / besoin d'aide :** (ou « Aucun »)
 - **Aide utilisée (IA, pair, doc) :** déclaration transparente en 1 ligne.

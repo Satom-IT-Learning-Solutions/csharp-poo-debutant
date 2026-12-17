@@ -1,13 +1,35 @@
 # Exercice 3 - Faire agir les objets
 
-**Jalon :** `ex-03` | **Durée indicative :** 1 h
+**Jalon :** `ex-03` | **Durée indicative :** 1 h | **Guidage :** guidé
 
 ## 1. Objectifs et prérequis
-- Ajouter des méthodes qui expriment des actions métier et préservent les invariants.
-- Distinguer une action d'un simple accès à une donnée.
-- **Rappel express :** pourquoi limiter l'accès en écriture à une propriété ? Comment une méthode reçoit-elle ses paramètres ?
+- Ajouter des méthodes qui expriment des actions métier.
+- Refuser une transition d'état invalide.
+- Prérequis : constructeur, propriétés privées et exception.
+- **Rappel express :** pourquoi protéger un setter ? Que signifie un invariant ?
 
-## 2. Prédire (Predict)
+## 2. La notion en bref
+Une méthode fait changer ou demander l'état d'un objet. Elle vérifie les règles avant toute modification.
+
+```csharp
+class Badge
+{
+    public bool EstActif { get; private set; }
+
+    public bool Activer()
+    {
+        if (EstActif) return false;
+        EstActif = true;
+        return true;
+    }
+}
+```
+
+- **Vocabulaire :** une **transition** est le passage d'un état à un autre.
+- **Pour aller plus loin :** [Méthodes C#](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/methods).
+- Les méthodes à compléter sont dans `starters/03-methodes-regles-metier/Livre.cs`.
+
+## 3. Prédire (Predict)
 > Avant d'exécuter le code ci-dessous, notez ce que vous pensez qu'il va afficher ou produire, et pourquoi.
 
 ```csharp
@@ -18,32 +40,48 @@ Console.WriteLine(livre.EstEmprunte);
 livre.Emprunter();
 ```
 
-## 3. Exécuter et observer (Run)
-1. Ouvrez `starters/Bibliotheque/` et lancez `dotnet run`.
-2. Modifiez le programme pour observer l'état avant et après une action; confrontez la seconde tentative à votre prédiction.
+## 4. Exécuter et observer (Run)
+1. Lancez `dotnet run --project starters/03-methodes-regles-metier/Bibliotheque.csproj`.
+2. Comparez la sortie au résultat attendu de votre prédiction.
 
-## 4. Investiguer (Investigate)
-- Où placer la règle qui interdit d'emprunter deux fois le même livre ?
-- Quelle information doit renvoyer `Emprunter` pour que l'appelant sache si l'action a réussi ?
-- Que se passe-t-il si un autre objet change directement l'état d'emprunt ?
+## 5. Investiguer (Investigate)
+- Quelle condition empêche un double emprunt ?
+- Quelle valeur permet à l'appelant de savoir si l'action a réussi ?
+- Pourquoi `EstEmprunte` reste-t-il privé en écriture ?
 
-## 5. Modifier puis créer (Modify & Make)
-- **Modification guidée :** ajoutez un état d'emprunt non modifiable directement; écrivez une méthode d'emprunt qui vérifie l'état courant; écrivez une opération permettant le retour.
-- **Création autonome :** ajoutez une date d'échéance ou un nombre d'emprunts, en explicitant la règle métier.
-- 💡 *Pensez à faire un commit local à la fin de cette étape (`git commit -m "ex-03: methodes et regles metier"`).*
+## 6. Modifier puis créer (Modify & Make)
+- **Modification guidée :**
+  - `TODO 1` : dans `Emprunter`, refusez un état déjà emprunté.
+  - `TODO 2` : dans `Rendre`, refusez un retour si le livre n'est pas emprunté.
+  - Faites retourner `true` seulement lorsqu'une transition a eu lieu.
+- **Création autonome :** ajoutez un compteur d'emprunts accessible en lecture seule.
 
-## 6. Point de contrôle
-- **Critères de réussite observables :** l'état initial est connu; une transition valide fonctionne; les transitions impossibles ne corrompent pas l'état; l'appelant peut constater le résultat.
-- **Vérification automatique :** `./tests/check-ex-03.sh` (Windows : compilez et lancez le projet avec les commandes de [l'installation](00-installation.md)); le statut du contrôle de démarrage est visible dans l'onglet **Actions** après `git push`.
+<!-- satom-git:rappel v1 -->
+- 💡 **Enregistrez votre travail et posez le jalon :**
+
+  ```bash
+  git add .
+  git commit -m "ex-03: <ce que vous avez fait>"
+  git push origin main
+  git tag ex-03
+  git push origin ex-03
+  ```
+
+  Résultat dans l'onglet **Actions** de votre copie GitHub. En cas de message d'erreur, consultez « Problèmes fréquents » dans le [README](../README.md).
+
+## 7. Point de contrôle
+- **Critères de réussite observables :** le premier emprunt réussit, le deuxième échoue, le retour fonctionne une fois.
+- **Vérification automatique :** `dotnet test tests/03/Ex03.Tests.csproj`.
 - **Indices progressifs :**
-<details><summary>Indice 1</summary>Une propriété en lecture seule depuis l'extérieur oblige les appelants à passer par les opérations prévues.</details>
-<details><summary>Indice 2</summary>Avant de modifier l'état, vérifiez si l'action est permise; choisissez comment signaler un refus.</details>
+<details><summary>Indice 1</summary>Si une condition est vraie, une méthode peut retourner <code>false</code> avant de modifier l'état.</details>
+<details><summary>Indice 2</summary>Recherchez les lignes marquées par le message de test; commencez par <code>TODO 1</code> dans <code>Emprunter</code>.</details>
 
-## 7. Défi facultatif et questions de réflexion
-- **Défi (optionnel) :** interdire un emprunt si le livre est déjà réservé.
-- **Questions de transfert :** si la durée d'emprunt change, quel objet devrait porter cette règle ? Comment testeriez-vous une opération répétée ?
+## 8. Défi facultatif et questions de réflexion
+*Cette section est facultative et n'est pas comptée dans la durée indicative.*
+- **Défi (optionnel) :** ajoutez une règle qui empêche un livre réservé d'être emprunté.
+- **Questions de transfert :** si l'opération échoue, quelle information doit recevoir l'appelant ?
 
-## 8. Billet de sortie (à compléter avant de passer à la suite)
+## 9. Billet de sortie
 - **Ce que j'ai retenu :** ...
 - **Blocage rencontré / besoin d'aide :** (ou « Aucun »)
 - **Aide utilisée (IA, pair, doc) :** déclaration transparente en 1 ligne.

@@ -1,37 +1,42 @@
 # Projet final - Bibliothèque de quartier
 
-**Jalon :** `ex-07` | **Durée indicative :** 2 h 30
+**Jalon :** `ex-07` | **Durée indicative :** 2 h 30 | **Guidage :** autonome
 
 ## Cahier des charges
 
-Faites évoluer le programme des exercices pour réaliser une petite bibliothèque console. Un membre du personnel doit pouvoir consulter un catalogue, rechercher un document, emprunter un document disponible et enregistrer son retour. Choisissez au moins deux types de documents (par exemple livre et magazine), puis rendez leur description différente.
+Faites évoluer le modèle du cours pour réaliser une bibliothèque console qui intègre les notions vues :
 
-Le programme conserve son état en mémoire pendant son exécution. La persistance sur disque est facultative; aucune base de données n'est requise. Vous pouvez réorganiser les fichiers, mais gardez un point d'entrée simple et des responsabilités compréhensibles.
+- Gérez au moins deux types de documents.
+- Faites rechercher un document par titre.
+- Permettez l'emprunt et le retour d'un document empruntable.
+- Refusez les doublons, les valeurs invalides et les transitions impossibles.
+- Séparez l'interface console des opérations testables de la logique métier.
+- Conservez l'état en mémoire pendant l'exécution.
 
 ## Étapes de réalisation
 
-1. Écrivez le scénario utilisateur et les règles d'emprunt en quelques lignes.
-2. Dessinez les classes et leurs relations avant de coder.
-3. Implémentez progressivement, en faisant un commit à chaque étape cohérente.
-4. Testez les chemins normaux, les valeurs invalides et les opérations répétées.
-5. Préparez une explication de 3 à 5 minutes : choix de conception, difficulté rencontrée, correction et amélioration possible.
+1. Décrivez les règles d'emprunt en cinq lignes.
+2. Dessinez les classes et leurs relations.
+3. Implémentez progressivement les règles de chaque objet.
+4. Ajoutez des tests locaux pour les cas normaux et les cas limites.
+5. Préparez une explication orale de 3 à 5 minutes.
 
 ## Grille d'évaluation
 
-| Critère | Attendu |
-|---|---|
-| Fonctionnalité | Recherche, emprunt et retour suivent les règles annoncées. |
-| Validation des entrées | Les entrées invalides et recherches sans résultat sont gérées explicitement. |
-| Accès aux données / persistance | Le catalogue protège sa collection; son cycle de vie est expliqué. La persistance disque est facultative. |
-| Sécurité de base | Pas de secrets committés; les entrées sont vérifiées; aucune donnée personnelle réelle n'est utilisée. |
-| Explication de la démarche | Vous expliquez les responsabilités des objets et justifiez vos choix à l'oral ou à l'écrit. |
-| Diagnostic en direct | Vous savez examiner un cas limite, localiser le problème et proposer une correction. |
+| Critère | Insuffisant | Acquis | Maîtrisé |
+|---|---|---|---|
+| Modèle orienté objet | Les types ou responsabilités sont confondus. | Les classes, propriétés et méthodes représentent le domaine. | Les responsabilités sont claires et les invariants sont protégés. |
+| Fonctionnalité | Recherche ou emprunt reste incomplet. | Recherche, emprunt et retour suivent les règles annoncées. | Les opérations sont cohérentes sur plusieurs types et cas limites. |
+| Validation des entrées | Une valeur invalide provoque une erreur ou modifie l'état. | Les cas invalides sont refusés explicitement. | Chaque règle est testée et expliquée. |
+| Héritage et polymorphisme | La hiérarchie ou le contrat est inutile ou incomplet. | L'abstraction et le polymorphisme évitent les branchements fragiles. | Le programme ajoute un nouveau type sans modifier les opérations communes. |
+| Sécurité de base | Un secret ou une donnée personnelle réelle est committé. | Aucun secret n'est committé; les entrées sont vérifiées. | Les protections sont visibles dans le code et expliquées avec leurs limites. |
+| Explication | La démarche ne peut pas être justifiée. | Les choix sont expliqués oralement ou par écrit. | L'étudiant diagnostique et corrige un problème en direct. |
 
 ## Questions de transfert
 
 - Comment adapter le modèle si plusieurs exemplaires existent pour un même titre ?
 - Que changeriez-vous pour enregistrer les données entre deux lancements ?
-- Quel comportement devrait rester identique si on ajoute un nouveau type de document ? Lequel devrait varier ?
+- Quel comportement reste identique si on ajoute un nouveau type de document ?
 
 ## Billet de sortie
 
