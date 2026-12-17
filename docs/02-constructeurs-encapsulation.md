@@ -3,13 +3,13 @@
 **Jalon :** `ex-02` | **Durée indicative :** 1 h | **Guidage :** très guidé
 
 ## 1. Objectifs et prérequis
-- Initialiser un objet avec un constructeur.
-- Protéger les données avec des accesseurs privés.
-- Prérequis : exercice 1, propriété, classe et mot clé `new`.
-- **Rappel express :** que garantit `new Livre(...)` ? Deux objets identiques sont-ils identiques ?
+- Refuser des valeurs invalides dès la création d'un objet.
+- Protéger les données contre une modification extérieure.
+- Prérequis : exercice 1.
+- **Rappel express :** que crée `new Livre(...)` ? Deux variables peuvent-elles désigner le même objet ?
 
 ## 2. La notion en bref
-Un **constructeur** garantit une initialisation minimale. **Encapsulation** signifie que l'objet décide si son état peut être modifié.
+Un **constructeur** porte le nom de la classe et s'exécute à chaque `new`. C'est l'endroit où refuser des valeurs invalides. L'**encapsulation** consiste à laisser l'objet seul maître de son état : avec `private set`, seul le code de la classe peut écrire.
 
 ```csharp
 class Compte
@@ -17,7 +17,7 @@ class Compte
     public Compte(string nom)
     {
         if (string.IsNullOrWhiteSpace(nom))
-            throw new ArgumentException("Le nom est obligatoire.");
+            throw new ArgumentException("Le nom est obligatoire.", nameof(nom));
         Nom = nom;
     }
 
@@ -25,35 +25,46 @@ class Compte
 }
 ```
 
-- **Vocabulaire :** un **invariant** est une règle que l'objet respecte en permanence.
-- **Pour aller plus loin :** [Constructeurs](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/constructors).
-- Les constructeurs à compléter sont dans `starters/02-constructeurs-encapsulation/Livre.cs`.
-
-## 3. Prédire (Predict)
-> Avant d'exécuter le code ci-dessous, notez ce que vous pensez qu'il va afficher ou produire, et pourquoi.
+Pour observer un refus sans arrêter le programme :
 
 ```csharp
-var livre = new Livre("Fondation", "Isaac Asimov");
-Console.WriteLine(livre.Titre);
-livre.Titre = "";
-Console.WriteLine(livre.Titre);
+try { var compte = new Compte(""); }
+catch (ArgumentException) { Console.WriteLine("Nom refusé"); }
+```
+
+- **Vocabulaire :** une **exception** signale une erreur ; `throw` la déclenche, `catch` la récupère. Un **invariant** est une règle toujours vraie pour un objet (« un livre a un titre »).
+- **Pour aller plus loin :** [Constructeurs](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/constructors).
+- Les zones à compléter sont dans `starters/02-constructeurs-encapsulation/Livre.cs`.
+
+## 3. Prédire (Predict)
+> Avant d'exécuter le code ci-dessous, notez ce que vous pensez qu'il va afficher, et pourquoi.
+
+Il se trouve en haut de `starters/02-constructeurs-encapsulation/Program.cs`.
+
+```csharp
+var original = new Livre("Fondation", "Isaac Asimov");
+var copie = original;
+copie.Titre = "Autre titre";
+Console.WriteLine(original.Titre);
 ```
 
 ## 4. Exécuter et observer (Run)
-1. Lancez `dotnet run --project starters/02-constructeurs-encapsulation/Bibliotheque.csproj`.
-2. Comparez le comportement actuel du starter avec votre prédiction.
+1. Depuis la racine du dépôt, avant toute modification, lancez `dotnet run --project starters/02-constructeurs-encapsulation/Bibliotheque.csproj`.
+2. Une seule ligne s'affiche. Notez quel objet a réellement été modifié.
 
 ## 5. Investiguer (Investigate)
-- Que se passe-t-il si `titre` ou `auteur` contient uniquement des espaces ?
-- Pourquoi une affectation extérieure peut-elle casser l'invariant ?
-- Quelle exception est adaptée pour signaler un argument invalide ?
+- On a modifié `copie` : pourquoi `original` a-t-il changé ?
+- Que se passe-t-il aujourd'hui avec `new Livre("", "")` ? Quel invariant est violé ?
+- Après les `TODO 1` et `TODO 2`, lancez la compilation et lisez l'erreur `CS0272` : quelle ligne désigne-t-elle ?
 
 ## 6. Modifier puis créer (Modify & Make)
 - **Modification guidée :**
-  - `TODO 1` à `TODO 2` : utilisez `private set` pour `Titre` et `Auteur`.
-  - `TODO 3` : vérifiez les deux arguments avec `string.IsNullOrWhiteSpace(...)`.
-  - Lancez `ArgumentException` avec le nom du paramètre.
-- **Création autonome :** ajoutez une propriété `Editeur` initialisée au constructeur et protégée en écriture.
+  - `TODO 1` : réservez l'écriture de `Titre` à la classe.
+  - `TODO 2` : faites de même pour `Auteur`.
+  - `TODO 3` : dans le constructeur, refusez un titre vide ou composé d'espaces.
+  - `TODO 4` : refusez de même un auteur vide.
+  - `TODO 5` : dans `Program.cs`, retirez la ligne que le compilateur refuse désormais.
+- **Création autonome :** ajoutez une propriété `NombreDePages` (non modifiable de l'extérieur) et une méthode `bool DefinirNombreDePages(int nombre)` qui refuse zéro et les négatifs en retournant `false`.
 
 <!-- satom-git:rappel v1 -->
 - 💡 **Enregistrez votre travail et posez le jalon :**
@@ -69,18 +80,32 @@ Console.WriteLine(livre.Titre);
   Résultat dans l'onglet **Actions** de votre copie GitHub. En cas de message d'erreur, consultez « Problèmes fréquents » dans le [README](../README.md).
 
 ## 7. Point de contrôle
-- **Critères de réussite observables :** un titre ou auteur vide produit une exception; les propriétés n'ont plus de setter public.
-- **Vérification automatique :** `dotnet test tests/02/Ex02.Tests.csproj`.
+- **Critères de réussite observables :** un titre ou un auteur vide lève `ArgumentException` ; `Titre`, `Auteur` et `NombreDePages` ne se modifient pas de l'extérieur.
+- **Vérification automatique :** `dotnet test tests/02/Ex02.Tests.csproj`, puis le statut dans l'onglet **Actions** après le push du tag `ex-02`.
 - **Indices progressifs :**
-<details><summary>Indice 1</summary>Dans un setter privé, seul le code intérieur à la classe peut écrire.</details>
-<details><summary>Indice 2</summary>Une erreur peut contenir <code>ArgumentException</code>; vérifiez d'abord la ligne marquée par le message du compilateur.</details>
+
+<details><summary>Indice 1</summary>
+
+Une méthode `bool` retourne `false` pour signaler un refus, avant de rien modifier.
+
+</details>
+<details><summary>Indice 2</summary>
+
+Placez chaque vérification avant l'affectation correspondante, avec `string.IsNullOrWhiteSpace(...)` comme dans l'exemple.
+
+</details>
+<details><summary>Indice 3</summary>
+
+`error CS0272 ... the set accessor is inaccessible` : `Program.cs(ligne,colonne)` essaie encore d'écrire dans une propriété protégée. Tant que cette ligne existe, les tests ne compilent pas.
+
+</details>
 
 ## 8. Défi facultatif et questions de réflexion
 *Cette section est facultative et n'est pas comptée dans la durée indicative.*
-- **Défi (optionnel) :** imposez un format pour la première lettre du titre.
-- **Questions de transfert :** une exception est-elle toujours préférable à une valeur d'erreur ? Selon quel contexte ?
+- **Défi (optionnel) :** refusez aussi un titre de plus de 200 caractères.
+- **Questions de transfert :** une exception est-elle toujours préférable à un `false` retourné ? Comparez le constructeur et `DefinirNombreDePages`.
 
-## 9. Billet de sortie
+## 9. Billet de sortie (à compléter avant de passer à la suite)
 - **Ce que j'ai retenu :** ...
 - **Blocage rencontré / besoin d'aide :** (ou « Aucun »)
 - **Aide utilisée (IA, pair, doc) :** déclaration transparente en 1 ligne.

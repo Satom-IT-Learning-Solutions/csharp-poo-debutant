@@ -1,4 +1,10 @@
 using BibliothequeMetier;
 
-Console.WriteLine("Bibliothèque de quartier");
-Console.WriteLine("[TODO] Manipulez les documents par leurs contrats.");
+// Extrait à prédire (section 3 de la fiche)
+List<Document> documents =
+[
+    new Livre("Dune", "Frank Herbert"),
+    new Magazine("Science", 42)
+];
+foreach (var document in documents)
+    Console.WriteLine(document.DescriptionCourte());

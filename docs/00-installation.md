@@ -5,24 +5,26 @@ Le cours cible le **SDK .NET 10** et des applications console. Le SDK comprend l
 <!-- satom-git:installation v1 -->
 ## Git et GitHub
 
-**Git** enregistre l'historique de votre code sur votre ordinateur. **GitHub** conserve une copie de votre travail en ligne et vérifie automatiquement vos exercices.
+**Git** enregistre l'historique de votre code sur votre ordinateur. **GitHub** conserve une copie de votre travail en ligne et vérifie automatiquement vos exercices. Ces étapes se font **une seule fois par ordinateur**.
 
 ### 1. Créer un compte GitHub
 
-Si vous n'en avez pas encore, créez un compte sur [github.com/signup](https://github.com/signup). Notez votre identifiant.
+Si vous n'en avez pas encore, créez un compte sur [github.com/signup](https://github.com/signup). Notez votre **identifiant** : il apparaît dans l'adresse de vos dépôts, `https://github.com/<votre-identifiant>`.
 
 ### 2. Installer Git et GitHub CLI
 
-- **Windows :** installez [Git for Windows](https://git-scm.com/download/win), puis [GitHub CLI](https://cli.github.com/).
-- **macOS :** installez [Homebrew](https://brew.sh/) si nécessaire, puis `brew install git gh`.
-- **Linux :** installez `git` avec votre gestionnaire de paquets, puis GitHub CLI avec [les instructions officielles](https://github.com/cli/cli/blob/trunk/docs/install_linux.md).
+- **Windows :** installez [Git for Windows](https://git-scm.com/download/win) en gardant les options par défaut, puis [GitHub CLI](https://cli.github.com/).
+- **macOS :** installez [Homebrew](https://brew.sh/) si vous ne l'avez pas, puis lancez `brew install git gh`.
+- **Linux :** installez le paquet `git` avec le gestionnaire de paquets de votre distribution, puis GitHub CLI en suivant [les instructions officielles](https://github.com/cli/cli/blob/trunk/docs/install_linux.md).
 
-Vérifiez :
+Fermez le terminal, ouvrez-en un nouveau, puis vérifiez :
 
 ```bash
 git --version
 gh --version
 ```
+
+Chaque commande doit afficher un numéro de version (par exemple `git version 2.x.x` et `gh version 2.x.x`). Si le terminal répond que la commande est introuvable, fermez-le, rouvrez-le, et vérifiez l'installation.
 
 ### 3. Vous présenter à Git
 
@@ -32,17 +34,23 @@ git config --global user.email "votre-adresse@example.com"
 git config --global init.defaultBranch main
 ```
 
+Remplacez le nom et l'adresse par les vôtres. Utilisez l'adresse de votre compte GitHub, ou l'adresse `…@users.noreply.github.com` indiquée dans **Settings → Emails** de GitHub si vous préférez garder votre adresse privée. Ces informations apparaissent dans l'historique de vos commits ; ce ne sont pas des mots de passe.
+
 ### 4. Connecter le terminal à GitHub
 
 ```bash
 gh auth login
 ```
 
-Choisissez `GitHub.com`, `HTTPS`, puis l'authentification via navigateur. Vérifiez :
+Répondez aux questions dans cet ordre : `GitHub.com` → `HTTPS` → `Yes` (authentifier Git avec vos identifiants GitHub) → `Login with a web browser`. Copiez le code à 8 caractères affiché, appuyez sur Entrée, collez le code dans la page qui s'ouvre et validez. Vérifiez ensuite :
 
 ```bash
 gh auth status
 ```
+
+La réponse doit contenir `Logged in to github.com account <votre-identifiant>`.
+
+**Critère de réussite :** `git --version`, `gh --version` et `gh auth status` fonctionnent sans erreur.
 
 ## 1. Installer le SDK
 
@@ -73,16 +81,23 @@ dotnet run
 
 Le programme doit afficher `Hello, World!`. Pour revenir au cours, quittez le dossier avec `cd ..`.
 
-## 4. Compiler et lancer le starter
+## 4. Compiler, lancer et tester le premier starter
 
-Depuis la racine du dépôt :
+Toutes les commandes se lancent depuis la racine du dépôt.
 
 ```text
-dotnet build starters/Bibliotheque/Bibliotheque.csproj
-dotnet run --project starters/Bibliotheque/Bibliotheque.csproj
+dotnet build starters/01-classes-objets/Bibliotheque.csproj
+dotnet run --project starters/01-classes-objets/Bibliotheque.csproj
+dotnet test tests/01/Ex01.Tests.csproj
 ```
 
-La compilation doit réussir et le programme affiche un message `TODO`. Ce message est normal : le starter est un canevas, pas une solution terminée.
+| Commande | Résultat attendu à ce stade |
+|---|---|
+| `build` | La compilation réussit sans erreur. |
+| `run` | Deux lignes : `Dune` puis `False`. |
+| `test` | **3 tests en échec**, avec des lignes `[TEST] Attendu : …` dont la piste mentionne le `TODO`. C'est normal : l'exercice n'est pas fait. |
+
+Selon la langue de votre système, les messages de `dotnet` sont en français ou en anglais.
 
 ## Dépannage
 
@@ -94,4 +109,4 @@ La compilation doit réussir et le programme affiche un message `TODO`. Ce messa
 | L'éditeur ne propose pas C# | Vérifiez l'installation de C# Dev Kit; l'éditeur n'est pas nécessaire pour compiler. |
 | La première compilation restaure des paquets | Laissez la restauration se terminer et vérifiez la connexion réseau si elle échoue. |
 
-**Critère de réussite :** les deux commandes de vérification affichent un SDK 10.0.x, et le projet temporaire ainsi que le starter démarrent.
+**Critère de réussite :** les deux commandes de vérification affichent un SDK 10.0.x, et le projet temporaire ainsi que le starter démarrent, et les tests de l'exercice 1 s'exécutent.

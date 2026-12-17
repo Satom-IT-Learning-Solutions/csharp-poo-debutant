@@ -5,9 +5,9 @@ public class Livre
     public Livre(string titre, string auteur)
     {
         if (string.IsNullOrWhiteSpace(titre))
-            throw new ArgumentException("Le titre ne peut pas être vide.", nameof(titre));
+            throw new ArgumentException("Le titre est obligatoire.", nameof(titre));
         if (string.IsNullOrWhiteSpace(auteur))
-            throw new ArgumentException("L'auteur ne peut pas être vide.", nameof(auteur));
+            throw new ArgumentException("L'auteur est obligatoire.", nameof(auteur));
 
         Titre = titre;
         Auteur = auteur;
@@ -15,20 +15,30 @@ public class Livre
 
     public string Titre { get; private set; }
     public string Auteur { get; private set; }
+    public int NumeroReference { get; set; }
+    public int NombreDePages { get; private set; }
     public bool EstEmprunte { get; private set; }
 
-    // TODO 1: vérifier que le livre n'est pas déjà emprunté.
+    // Création autonome : ajoutez votre compteur sous cette ligne.
+
+    public bool DefinirNombreDePages(int nombre)
+    {
+        if (nombre <= 0) return false;
+        NombreDePages = nombre;
+        return true;
+    }
+
     public bool Emprunter()
     {
+        // TODO 1 : refusez l'emprunt (false) si le livre est déjà emprunté ;
+        //          sinon, changez l'état et retournez true.
         return false;
     }
 
-    // TODO 2: vérifier que le livre est emprunté avant de le rendre.
     public bool Rendre()
     {
+        // TODO 2 : refusez le retour (false) si le livre n'est pas emprunté ;
+        //          sinon, changez l'état et retournez true.
         return false;
     }
-
-    public string DescriptionCourte() =>
-        $"{Titre} — {Auteur}";
 }

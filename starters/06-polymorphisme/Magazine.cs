@@ -9,6 +9,6 @@ public class Magazine : Document
         Numero = numero;
     }
 
-    public int Numero { get; }
+    public int Numero { get; private set; }
     public override string DescriptionCourte() => $"{Titre} — magazine n°{Numero}";
 }

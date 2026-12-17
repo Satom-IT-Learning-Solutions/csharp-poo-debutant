@@ -18,32 +18,44 @@ jobs:
     if: github.ref_type == 'branch'
     name: Vérifier les starters
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Récupérer le dépôt
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Installer .NET 10
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
       - name: Compiler tous les starters
-        run: ./tests/check-all.sh
+        run: |
+          for projet in starters/*/Bibliotheque.csproj; do
+            dotnet build "$projet" --nologo
+          done
 
   exercise-tests:
-    if: startsWith(github.ref_name, 'ex-')
+    if: github.ref_type == 'tag'
     name: Tester le jalon
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Récupérer le dépôt
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Installer .NET 10
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
-      - name: Vérifier le tag
+      - name: Tester l'exercice
         run: |
-          if [[ "$GITHUB_REF_NAME" =~ ^ex-([0-6]{2})$ ]]; then
-            "./tests/check-ex-${BASH_REMATCH[1]}.sh"
-          else
+          if [[ ! "$GITHUB_REF_NAME" =~ ^ex-(0[1-8])$ ]]; then
             echo "Tag non pris en charge: $GITHUB_REF_NAME"
             exit 1
           fi
+          n="${BASH_REMATCH[1]}"
+          if [[ "$n" != "08" ]]; then
+            dotnet test "tests/$n/Ex$n.Tests.csproj" --nologo --blame-hang-timeout 60s
+          fi
+          for projet in mes-tests/"$n"-*/MesTests.csproj; do
+            if [[ -f "$projet" ]]; then
+              dotnet test "$projet" --nologo --blame-hang-timeout 60s
+            fi
+          done

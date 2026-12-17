@@ -3,13 +3,13 @@
 **Jalon :** `ex-03` | **Durée indicative :** 1 h | **Guidage :** guidé
 
 ## 1. Objectifs et prérequis
-- Ajouter des méthodes qui expriment des actions métier.
-- Refuser une transition d'état invalide.
-- Prérequis : constructeur, propriétés privées et exception.
-- **Rappel express :** pourquoi protéger un setter ? Que signifie un invariant ?
+- Écrire des méthodes qui font changer l'état d'un objet.
+- Refuser une transition impossible.
+- Prérequis : exercices 1 et 2.
+- **Rappel express :** qu'apporte `private set` ? Comment observe-t-on une exception sans arrêter le programme ?
 
 ## 2. La notion en bref
-Une méthode fait changer ou demander l'état d'un objet. Elle vérifie les règles avant toute modification.
+L'**état** d'un objet est la valeur de ses données à un instant. Une méthode vérifie les règles **avant** de changer cet état, puis indique par `true` ou `false` si elle l'a fait. Un livre emprunté ne peut pas être emprunté une seconde fois.
 
 ```csharp
 class Badge
@@ -25,36 +25,41 @@ class Badge
 }
 ```
 
-- **Vocabulaire :** une **transition** est le passage d'un état à un autre.
-- **Pour aller plus loin :** [Méthodes C#](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/methods).
-- Les méthodes à compléter sont dans `starters/03-methodes-regles-metier/Livre.cs`.
+- **Vocabulaire :** une **transition** est le passage d'un état à un autre (disponible → emprunté).
+- **Pour aller plus loin :** [Méthodes](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/methods).
 
 ## 3. Prédire (Predict)
-> Avant d'exécuter le code ci-dessous, notez ce que vous pensez qu'il va afficher ou produire, et pourquoi.
+> Avant d'exécuter le code ci-dessous, notez ce que vous pensez qu'il va afficher, et pourquoi.
+
+Il se trouve en haut de `starters/03-methodes-regles-metier/Program.cs`.
 
 ```csharp
-var livre = new Livre("Le Hobbit", "J. R. R. Tolkien");
-Console.WriteLine(livre.EstEmprunte);
-livre.Emprunter();
-Console.WriteLine(livre.EstEmprunte);
-livre.Emprunter();
+try
+{
+    var invalide = new Livre("   ", "Anonyme");
+    Console.WriteLine("Accepté");
+}
+catch (ArgumentException)
+{
+    Console.WriteLine("Refusé");
+}
 ```
 
 ## 4. Exécuter et observer (Run)
-1. Lancez `dotnet run --project starters/03-methodes-regles-metier/Bibliotheque.csproj`.
-2. Comparez la sortie au résultat attendu de votre prédiction.
+1. Depuis la racine du dépôt, avant toute modification, lancez `dotnet run --project starters/03-methodes-regles-metier/Bibliotheque.csproj`.
+2. Comparez la ligne affichée avec votre prédiction : quel bloc a été exécuté ?
 
 ## 5. Investiguer (Investigate)
-- Quelle condition empêche un double emprunt ?
-- Quelle valeur permet à l'appelant de savoir si l'action a réussi ?
-- Pourquoi `EstEmprunte` reste-t-il privé en écriture ?
+- Quelle ligne du constructeur provoque le passage dans `catch` ?
+- Que retourne `Emprunter()` dans le starter, quel que soit l'état ?
+- Pourquoi `EstEmprunte` ne doit-il pas être modifiable depuis `Program.cs` ?
 
 ## 6. Modifier puis créer (Modify & Make)
 - **Modification guidée :**
-  - `TODO 1` : dans `Emprunter`, refusez un état déjà emprunté.
-  - `TODO 2` : dans `Rendre`, refusez un retour si le livre n'est pas emprunté.
-  - Faites retourner `true` seulement lorsqu'une transition a eu lieu.
-- **Création autonome :** ajoutez un compteur d'emprunts accessible en lecture seule.
+  - `TODO 1` : écrivez la règle d'emprunt dans `Emprunter`.
+  - `TODO 2` : écrivez la règle de retour dans `Rendre`.
+  - `TODO 3` : dans `Program.cs`, empruntez deux fois le même livre et affichez les deux résultats.
+- **Création autonome :** ajoutez `NombreEmprunts`, qui compte les emprunts réussis et ne se modifie pas de l'extérieur.
 
 <!-- satom-git:rappel v1 -->
 - 💡 **Enregistrez votre travail et posez le jalon :**
@@ -70,18 +75,32 @@ livre.Emprunter();
   Résultat dans l'onglet **Actions** de votre copie GitHub. En cas de message d'erreur, consultez « Problèmes fréquents » dans le [README](../README.md).
 
 ## 7. Point de contrôle
-- **Critères de réussite observables :** le premier emprunt réussit, le deuxième échoue, le retour fonctionne une fois.
-- **Vérification automatique :** `dotnet test tests/03/Ex03.Tests.csproj`.
+- **Critères de réussite observables :** premier emprunt `True`, second `False` ; un retour réussit une seule fois ; le compteur ignore les refus.
+- **Vérification automatique :** `dotnet test tests/03/Ex03.Tests.csproj`, puis le statut dans l'onglet **Actions** après le push du tag `ex-03`.
 - **Indices progressifs :**
-<details><summary>Indice 1</summary>Si une condition est vraie, une méthode peut retourner <code>false</code> avant de modifier l'état.</details>
-<details><summary>Indice 2</summary>Recherchez les lignes marquées par le message de test; commencez par <code>TODO 1</code> dans <code>Emprunter</code>.</details>
+
+<details><summary>Indice 1</summary>
+
+Commencez par le cas de refus : une condition, puis `return false`.
+
+</details>
+<details><summary>Indice 2</summary>
+
+Le compteur change au même endroit que l'état, après la vérification. `++` ajoute 1.
+
+</details>
+<details><summary>Indice 3</summary>
+
+`error CS0161: not all code paths return a value` : un chemin de votre méthode se termine sans `return`. La ligne indiquée est celle de la méthode.
+
+</details>
 
 ## 8. Défi facultatif et questions de réflexion
 *Cette section est facultative et n'est pas comptée dans la durée indicative.*
-- **Défi (optionnel) :** ajoutez une règle qui empêche un livre réservé d'être emprunté.
-- **Questions de transfert :** si l'opération échoue, quelle information doit recevoir l'appelant ?
+- **Défi (optionnel) :** interdisez plus de 50 emprunts du même exemplaire.
+- **Questions de transfert :** un appelant reçoit `false` : quelles informations lui manquent ? Comment les fournir ?
 
-## 9. Billet de sortie
+## 9. Billet de sortie (à compléter avant de passer à la suite)
 - **Ce que j'ai retenu :** ...
 - **Blocage rencontré / besoin d'aide :** (ou « Aucun »)
 - **Aide utilisée (IA, pair, doc) :** déclaration transparente en 1 ligne.
